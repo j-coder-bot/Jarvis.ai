@@ -8,127 +8,139 @@
 <title>J.A.R.V.I.S</title>
 
 <style>
-* { box-sizing:border-box; }
+* { box-sizing: border-box; }
 
 body {
-  margin:0;
-  background:#050a14;
-  color:#d9edff;
-  font-family:Arial,sans-serif;
-  min-height:100vh;
+  margin: 0;
+  background: #050a14;
+  color: #d9edff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
 }
 
 header {
-  text-align:center;
-  padding:28px 12px 12px;
-  letter-spacing:5px;
-  color:#53caff;
-  font-size:24px;
-  font-weight:bold;
+  text-align: center;
+  padding: 28px 12px 12px;
+  letter-spacing: 5px;
+  color: #53caff;
+  font-size: 24px;
+  font-weight: bold;
 }
 
 .status {
-  text-align:center;
-  color:#49d9b0;
-  font-size:12px;
-  letter-spacing:2px;
+  text-align: center;
+  color: #49d9b0;
+  font-size: 12px;
+  letter-spacing: 2px;
 }
 
 .orb {
-  width:145px;
-  height:145px;
-  border:2px solid #38bdf8;
-  border-radius:50%;
-  margin:35px auto 20px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  box-shadow:0 0 25px #0284c7,
-             inset 0 0 25px #0284c7;
-  font-size:45px;
-  color:#69d9ff;
+  width: 145px;
+  height: 145px;
+  border: 2px solid #38bdf8;
+  border-radius: 50%;
+  margin: 35px auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 25px #0284c7,
+              inset 0 0 25px #0284c7;
+  font-size: 45px;
+  color: #69d9ff;
 }
 
 .orb.active {
-  animation:pulse 1s infinite alternate;
+  animation: pulse 1s infinite alternate;
 }
 
 @keyframes pulse {
-  from { box-shadow:0 0 15px #0284c7; }
-  to { box-shadow:0 0 45px #38bdf8; }
+  from { box-shadow: 0 0 15px #0284c7; }
+  to { box-shadow: 0 0 45px #38bdf8; }
 }
 
 #chat {
-  margin:20px auto;
-  padding:12px;
-  width:92%;
-  max-width:550px;
-  height:260px;
-  overflow-y:auto;
-  border:1px solid #15334a;
-  border-radius:15px;
-  background:#091321;
+  margin: 20px auto;
+  padding: 12px;
+  width: 92%;
+  max-width: 550px;
+  height: 300px;
+  overflow-y: auto;
+  border: 1px solid #15334a;
+  border-radius: 15px;
+  background: #091321;
 }
 
 .msg {
-  padding:11px;
-  margin:9px 0;
-  border-radius:10px;
-  line-height:1.5;
-  overflow-wrap:anywhere;
+  padding: 11px;
+  margin: 9px 0;
+  border-radius: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 .user {
-  background:#102b43;
-  text-align:right;
+  background: #102b43;
+  text-align: right;
 }
 
 .bot {
-  background:#102d32;
-  color:#7cebd2;
+  background: #102d32;
+  color: #7cebd2;
 }
 
 .controls {
-  max-width:550px;
-  width:92%;
-  margin:auto;
+  max-width: 550px;
+  width: 92%;
+  margin: auto;
 }
 
-select,input {
-  width:100%;
-  padding:14px;
-  margin:7px 0;
-  border-radius:10px;
-  border:1px solid #23516d;
-  background:#0c1a2a;
-  color:white;
-  font-size:16px;
+select, input {
+  width: 100%;
+  padding: 14px;
+  margin: 7px 0;
+  border-radius: 10px;
+  border: 1px solid #23516d;
+  background: #0c1a2a;
+  color: white;
+  font-size: 16px;
 }
 
 .buttons {
-  display:flex;
-  gap:9px;
-  margin-top:8px;
+  display: flex;
+  gap: 9px;
+  margin-top: 8px;
 }
 
 button {
-  border:1px solid #38bdf8;
-  border-radius:12px;
-  background:#102c43;
-  color:#8cddff;
-  padding:14px;
-  font-size:16px;
-  cursor:pointer;
+  border: 1px solid #38bdf8;
+  border-radius: 12px;
+  background: #102c43;
+  color: #8cddff;
+  padding: 14px;
+  font-size: 16px;
+  cursor: pointer;
 }
 
-#send { flex:1; }
-#mic { width:58px; font-size:21px; }
+button:disabled {
+  opacity: 0.5;
+}
+
+#send { flex: 1; }
+#mic { width: 58px; font-size: 21px; }
+
+#clear {
+  width: 100%;
+  margin-top: 10px;
+  border-color: #526477;
+  color: #a9c4d8;
+}
 
 .note {
-  text-align:center;
-  color:#7892a8;
-  font-size:12px;
-  padding:20px;
+  text-align: center;
+  color: #7892a8;
+  font-size: 12px;
+  padding: 20px;
 }
 </style>
 </head>
@@ -164,21 +176,46 @@ button {
     <button id="send" onclick="sendMessage()">SEND</button>
   </div>
 
+  <button id="clear" onclick="clearMemory()">
+    CLEAR MEMORY
+  </button>
+
 </div>
 
 <div class="note">
-  STARK TECHNOLOGIES · JARVIS PROTOTYPE 0.1
+  STARK TECHNOLOGIES · JARVIS AI PROTOTYPE 1.0
 </div>
 
 <script>
+
+// ضع رابط Cloudflare Worker الصحيح هنا
+const API_URL =
+  "https://jarvis-ai.jassimisaoun367.workers.dev";
 
 const chat = document.getElementById("chat");
 const input = document.getElementById("message");
 const language = document.getElementById("language");
 const statusText = document.getElementById("status");
 const orb = document.getElementById("orb");
+const sendButton = document.getElementById("send");
 
-function addMessage(text,type) {
+// Load saved conversation
+let conversation = [];
+
+try {
+  conversation = JSON.parse(
+    localStorage.getItem("jarvisMemory") || "[]"
+  );
+
+  if (!Array.isArray(conversation)) {
+    conversation = [];
+  }
+} catch {
+  conversation = [];
+}
+
+// Display messages
+function addMessage(text, type) {
   const div = document.createElement("div");
   div.className = "msg " + type;
   div.textContent = text;
@@ -186,11 +223,9 @@ function addMessage(text,type) {
   chat.scrollTop = chat.scrollHeight;
 }
 
-function speak(text,lang) {
-  if (!("speechSynthesis" in window)) {
-    statusText.textContent = "VOICE NOT SUPPORTED";
-    return;
-  }
+// Voice response
+function speak(text, lang) {
+  if (!("speechSynthesis" in window)) return;
 
   speechSynthesis.cancel();
 
@@ -198,76 +233,99 @@ function speak(text,lang) {
   utterance.lang = lang || language.value;
   utterance.rate = 0.95;
 
-  const voices = speechSynthesis.getVoices();
-  const voice = voices.find(v =>
-    v.lang.toLowerCase().startsWith(
-      utterance.lang.slice(0,2).toLowerCase()
-    )
-  );
-
-  if (voice) utterance.voice = voice;
-
   speechSynthesis.speak(utterance);
 }
 
-function reply(command) {
-  const c = command.toLowerCase();
-  const arabic = /[\u0600-\u06FF]/.test(command);
-  let answer;
-  let voiceLang;
+// AI response
+async function reply(command) {
+  statusText.textContent = "● THINKING...";
+  orb.classList.add("active");
+  sendButton.disabled = true;
 
-  if (arabic) {
-    voiceLang = "ar-SA";
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: command,
+        history: conversation.slice(-10)
+      })
+    });
 
-    if (c.includes("اسمك")) {
-      answer = "أنا جارفس، مساعدك الشخصي.";
-    } else if (c.includes("الوقت") || c.includes("الساعة")) {
-      answer = "الوقت الآن " +
-        new Date().toLocaleTimeString("ar-SA");
-    } else if (c.includes("مرحبا") || c.includes("هلا")) {
-      answer = "أهلاً بك. كيف أستطيع مساعدتك؟";
-    } else if (c.includes("التاريخ")) {
-      answer = "تاريخ اليوم " +
-        new Date().toLocaleDateString("ar-SA");
-    } else {
-      answer = "أنا في نسختي الأولى حالياً. لم تتم إضافة الذكاء الاصطناعي بعد.";
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        data.error || "AI request failed"
+      );
     }
 
-  } else {
-    voiceLang = "en-US";
-
-    if (c.includes("your name")) {
-      answer = "I am JARVIS, your personal assistant.";
-    } else if (c.includes("time")) {
-      answer = "The time is " +
-        new Date().toLocaleTimeString("en-US");
-    } else if (c.includes("date")) {
-      answer = "Today is " +
-        new Date().toLocaleDateString("en-US");
-    } else if (c.includes("hello") || c.includes("hi")) {
-      answer = "Hello sir. How can I help you?";
-    } else {
-      answer = "I am still learning. My AI brain will be added in the next version.";
+    if (!data.reply) {
+      throw new Error("Empty AI response");
     }
+
+    const answer = data.reply;
+
+    addMessage(answer, "bot");
+
+    // Save conversation
+    conversation.push(
+      { role: "user", content: command },
+      { role: "assistant", content: answer }
+    );
+
+    conversation = conversation.slice(-20);
+
+    localStorage.setItem(
+      "jarvisMemory",
+      JSON.stringify(conversation)
+    );
+
+    const arabic = /[\u0600-\u06FF]/.test(answer);
+
+    speak(answer, arabic ? "ar-SA" : "en-US");
+
+    statusText.textContent = "● SYSTEM ONLINE";
+
+  } catch (error) {
+    console.error(error);
+
+    addMessage(
+      "Connection error: " + error.message,
+      "bot"
+    );
+
+    statusText.textContent = "● CONNECTION ERROR";
+
+  } finally {
+    orb.classList.remove("active");
+    sendButton.disabled = false;
   }
-
-  addMessage(answer,"bot");
-  speak(answer,voiceLang);
 }
 
+// Send message
 function sendMessage() {
   const text = input.value.trim();
-  if (!text) return;
 
-  addMessage(text,"user");
+  if (!text || sendButton.disabled) return;
+
+  addMessage(text, "user");
+
   input.value = "";
+
   reply(text);
 }
 
-input.addEventListener("keydown",e => {
-  if (e.key === "Enter") sendMessage();
+// Enter to send
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    sendMessage();
+  }
 });
 
+// Microphone
 function listen() {
   const Recognition =
     window.SpeechRecognition ||
@@ -276,13 +334,15 @@ function listen() {
   if (!Recognition) {
     alert(
       "Voice recognition is not supported here. " +
-      "Use the microphone on your iPhone keyboard to dictate."
+      "Use your iPhone keyboard microphone."
     );
+
     input.focus();
     return;
   }
 
   const recognition = new Recognition();
+
   recognition.lang = language.value;
   recognition.interimResults = false;
   recognition.maxAlternatives = 1;
@@ -293,26 +353,49 @@ function listen() {
   };
 
   recognition.onresult = event => {
-    input.value = event.results[0][0].transcript;
+    input.value =
+      event.results[0][0].transcript;
+
     sendMessage();
   };
 
   recognition.onerror = () => {
-    statusText.textContent = "● SYSTEM ONLINE";
+    statusText.textContent = "● VOICE ERROR";
   };
 
   recognition.onend = () => {
-    statusText.textContent = "● SYSTEM ONLINE";
     orb.classList.remove("active");
+
+    if (statusText.textContent === "● LISTENING...") {
+      statusText.textContent = "● SYSTEM ONLINE";
+    }
   };
 
   recognition.start();
 }
 
-if ("speechSynthesis" in window) {
-  speechSynthesis.onvoiceschanged = () => {};
+// Clear saved memory
+function clearMemory() {
+  const confirmed = confirm(
+    "Are you sure you want to clear JARVIS memory?"
+  );
+
+  if (!confirmed) return;
+
+  conversation = [];
+
+  localStorage.removeItem("jarvisMemory");
+
+  chat.innerHTML = `
+    <div class="msg bot">
+      Memory cleared. جاهز من جديد.
+    </div>
+  `;
+
+  statusText.textContent = "● MEMORY CLEARED";
 }
 
 </script>
+
 </body>
 </html>
