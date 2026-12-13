@@ -237,43 +237,42 @@ function speak(text, lang) {
 }
 
 // AI response
+
 async function reply(command) {
   statusText.textContent = "● THINKING...";
   orb.classList.add("active");
   sendButton.disabled = true;
 
   try {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        message: command,
-        history: conversation.slice(-10)
-      })
-    });
+    const response = await fetch(
+      "https://jarvis-brain.jassimisaoun367.workers.dev",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: command,
+          history: conversation.slice(-10)
+        })
+      }
+    );
 
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(
-        data.error || "AI request failed"
-      );
+      throw new Error(data.error || "AI request failed");
     }
 
     if (!data.reply) {
       throw new Error("Empty AI response");
     }
 
-    const answer = data.reply;
+    addMessage(data.reply, "bot");
 
-    addMessage(answer, "bot");
-
-    // Save conversation
     conversation.push(
       { role: "user", content: command },
-      { role: "assistant", content: answer }
+      { role: "assistant", content: data.reply }
     );
 
     conversation = conversation.slice(-20);
@@ -283,20 +282,16 @@ async function reply(command) {
       JSON.stringify(conversation)
     );
 
-    const arabic = /[\u0600-\u06FF]/.test(answer);
-
-    speak(answer, arabic ? "ar-SA" : "en-US");
+    speak(
+      data.reply,
+      /[\u0600-\u06FF]/.test(data.reply) ? "ar-SA" : "en-US"
+    );
 
     statusText.textContent = "● SYSTEM ONLINE";
 
   } catch (error) {
     console.error(error);
-
-    addMessage(
-      "Connection error: " + error.message,
-      "bot"
-    );
-
+    addMessage("Connection error: " + error.message, "bot");
     statusText.textContent = "● CONNECTION ERROR";
 
   } finally {
